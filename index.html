@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SkyNet Coin (SKC) · Moneda digital de SkyNet Genesis</title>
 <meta name="description" content="SkyNet Coin (SKC): moneda digital de SkyNet Genesis en la red Polygon. Emisión fija de 50 millones, código verificado y precio en vivo.">
-<meta name="theme-color" content="#063d35">
+<meta name="theme-color" content="#04090a">
 <link rel="icon" href="skc-64.png?v=2"><link rel="apple-touch-icon" href="skc-256.png?v=2"><meta property="og:image" content="skc-512.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -101,8 +101,10 @@ body.verde footer{color:var(--ts)}
 body.verde .cab nav a{color:var(--ts)}body.verde .cab nav a:hover{color:var(--tx)}
 </style>
 <style id="oscuro-skc">.env.hero{padding-left:20px;padding-right:20px}body.verde .hero h1 b{background:linear-gradient(90deg,#9dffe0,var(--vd));-webkit-background-clip:text;background-clip:text;color:transparent}</style>
+<link rel="stylesheet" href="cine.css?v=1">
 </head>
 <body class="verde">
+<canvas id="fondo" aria-hidden="true"></canvas>
 <header class="cab"><div class="env">
  <a class="logo" href="#inicio"><img class="moneda" src="skc-64.png?v=2" alt="SKC">SkyNet Coin</a>
  <nav><a class="ocu" href="#datos">Datos</a><a class="ocu" href="#mercados">Mercados</a><a class="ocu" href="#comprar">Cómo comprar</a><a class="ocu" href="#seguridad">Seguridad</a><a class="ocu" href="#preguntas">Preguntas</a>
@@ -113,19 +115,29 @@ body.verde .cab nav a{color:var(--ts)}body.verde .cab nav a:hover{color:var(--tx
 <div class="pub" id="pub">
  <div class="env hero" id="inicio">
   <div>
-   <span class="chip">● En vivo en la red Polygon</span>
-   <h1 style="margin-top:16px">La moneda digital de <b>SkyNet Genesis</b></h1>
+   <span class="chip"><i></i>En vivo en la red Polygon</span>
+   <h1 style="margin-top:18px"><span>La moneda</span><span>digital de</span><span><b>SkyNet Genesis</b></span></h1>
    <p>SkyNet Coin (SKC) es una moneda digital con emisión fija de 50 millones. Nadie puede crear más. Su código es público y está verificado.</p>
    <div class="fila" style="margin-top:22px"><a class="btn prim" id="bComprar" target="_blank" rel="noopener">Comprar SKC</a><button class="btn sec" id="bEntrar2">Ver mi billetera</button></div>
   </div>
-  <div class="hcol"><div class="tjs"><div class="sup"><b>SKYNET COIN</b><img src="skc-64.png?v=2" alt=""></div><div class="cif">50.000.000<small>SKC emitidas</small></div><div class="inf"><span>POLYGON · ERC-20</span><span>0xD016…8B6C</span></div></div>
+  <div class="escena">
+   <div class="halo"></div><div class="aro a2"></div><div class="aro a1"></div>
+   <div class="flota"><div class="giro"><i style="transform:translateZ(-8px)"></i><i style="transform:translateZ(-6px)"></i><i style="transform:translateZ(-4px)"></i><i style="transform:translateZ(-2px)"></i><i style="transform:translateZ(0px)"></i><i style="transform:translateZ(2px)"></i><i style="transform:translateZ(4px)"></i><i style="transform:translateZ(6px)"></i><i style="transform:translateZ(8px)"></i><img src="skc-512.png?v=2" alt="Moneda SkyNet Coin" style="transform:translateZ(9px)"><img src="skc-512.png?v=2" alt="" style="transform:rotateY(180deg) translateZ(9px)"></div></div>
+   <div class="dato d1"><small>Precio 1 SKC</small><b id="fPre">—</b></div>
+   <div class="dato d2"><small>Emisión fija</small><b>50 millones</b></div>
+   <div class="dato d3"><small>Dueños</small><b id="fDue">—</b></div>
+   <div class="dato d4"><small>Operaciones</small><b id="fOps">—</b></div>
+  </div>
+ </div>
+ <div class="env panel">
   <div class="vid precio">
    <small>Precio de 1 SKC</small>
    <div class="grande" id="pUsd">—</div>
    <div class="ts" style="color:var(--ts)" id="pPol">Consultando la red…</div>
    <div id="pVar" style="margin-top:10px"></div>
    <div id="graf" style="margin-top:14px"></div>
-  </div></div>
+  </div>
+  <div class="tjs"><div class="sup"><b>SKYNET COIN</b><img src="skc-64.png?v=2" alt=""></div><div class="cif">50.000.000<small>SKC emitidas</small></div><div class="inf"><span>POLYGON · ERC-20</span><span>0xD016…8B6C</span></div></div>
  </div>
 
  <section id="mercados" style="padding:20px 0 30px"><div class="env">
@@ -194,7 +206,7 @@ body.verde .cab nav a{color:var(--ts)}body.verde .cab nav a:hover{color:var(--tx
 
 <footer><div class="env">© 2026 SKYNETGENESIS S.A.S. · SkyNet Coin (SKC) · <a href="https://sgusd.skynetgenesis.com">Dólar SkyNet Genesis (SGUSD)</a> · Soporte: <a href="mailto:soporte@skynetgenesis.com">soporte@skynetgenesis.com</a></div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="moneda.js?v=7"></script>
+<script src="moneda.js?v=7"></script><script src="cine.js?v=1"></script>
 <script src="mercados.js?v=3"></script><script>mercadosSkyNet(document.getElementById("zMerc"),{tema:"oscuro"})</script>
 </body>
 </html>

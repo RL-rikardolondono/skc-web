@@ -1,0 +1,58 @@
+/* Portada "cine": oscura, dorada y en movimiento (1 ene 2027) */
+:root{--g1:#ffe9a8;--g2:#f2c14e;--g3:#a8761c}
+
+body.verde{background:radial-gradient(900px 600px at 78% 8%,rgba(242,193,78,.16),transparent 62%),radial-gradient(900px 700px at 0% 45%,rgba(24,184,134,.15),transparent 62%),#04090a;background-attachment:fixed}
+#fondo{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+main{overflow-x:clip}
+.cab{border-bottom-color:rgba(242,193,78,.22)}body.verde .cab{background:rgba(4,9,10,.72)}
+body.verde .prim{background:linear-gradient(135deg,var(--g1),var(--g2) 55%,#d99a1e);color:#1b1200;box-shadow:0 8px 30px rgba(242,193,78,.38);position:relative;overflow:hidden}
+.prim::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);animation:barrido 3.4s ease-in-out infinite}
+@keyframes barrido{55%,100%{left:130%}}
+body.verde .vid{background:linear-gradient(155deg,rgba(255,255,255,.085),rgba(255,255,255,.025));border-color:rgba(255,255,255,.11)}
+#pub .vid{position:relative;transition:transform .3s,border-color .3s,box-shadow .3s}
+#pub .tarj:hover,#pub .datos>div:hover,#pub .paso:hover{transform:translateY(-4px);border-color:rgba(242,193,78,.55);box-shadow:0 18px 44px rgba(0,0,0,.45),0 0 26px rgba(242,193,78,.16)}
+#pub section h2{font-size:clamp(28px,4vw,40px)}
+#pub section h2::after{content:"";display:block;width:72px;height:3px;margin-top:10px;border-radius:3px;background:linear-gradient(90deg,var(--g2),var(--g1),var(--g2));background-size:200% 100%;animation:oro 2.4s linear infinite}
+#pub .datos b{color:var(--g1);font-variant-numeric:tabular-nums}
+.env.hero{grid-template-columns:1fr 1fr;padding-top:44px;padding-bottom:18px;gap:24px}
+.hero h1{font-size:clamp(40px,6.4vw,72px);line-height:1.02;letter-spacing:-1.5px;font-weight:800}
+.hero h1 span{display:block;opacity:0;transform:translateY(34px);animation:entra .8s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 span:nth-child(2){animation-delay:.14s}.hero h1 span:nth-child(3){animation-delay:.28s}
+body.verde .hero h1 b,.hero h1 b{background:linear-gradient(100deg,var(--g3),var(--g2) 25%,#fff6d5 45%,var(--g2) 65%,var(--g3));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:oro 4s linear infinite}
+@keyframes entra{to{opacity:1;transform:none}}
+@keyframes oro{to{background-position:-250% 0}}
+.hero .chip{border-color:rgba(90,242,184,.4)}.hero .chip i{width:8px;height:8px;border-radius:50%;background:#5af2b8;box-shadow:0 0 10px #5af2b8;animation:late 1.2s ease-in-out infinite}
+@keyframes late{50%{opacity:.25;transform:scale(.7)}}
+/* escenario de la moneda */
+.escena{position:relative;height:460px;perspective:1100px}
+.halo{position:absolute;left:50%;top:50%;width:340px;height:340px;margin:-170px;border-radius:50%;background:radial-gradient(circle,rgba(255,221,128,.48),rgba(242,193,78,.14) 42%,transparent 68%);animation:respira 3.6s ease-in-out infinite}
+@keyframes respira{50%{transform:scale(1.18);opacity:.75}}
+.aro{position:absolute;left:50%;top:50%;border-radius:50%;border:1px solid rgba(242,193,78,.34);transform-style:preserve-3d}
+.aro::before,.aro::after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--g1);box-shadow:0 0 14px 4px rgba(242,193,78,.75);left:50%;top:-5px}
+.aro::after{top:auto;bottom:-5px;background:#5af2b8;box-shadow:0 0 14px 4px rgba(90,242,184,.6)}
+.a1{width:380px;height:380px;margin:-190px;animation:orbita1 14s linear infinite}
+.a2{width:430px;height:430px;margin:-215px;border-color:rgba(90,242,184,.22);animation:orbita2 20s linear infinite}
+@keyframes orbita1{from{transform:rotateX(74deg) rotateY(-8deg) rotateZ(0)}to{transform:rotateX(74deg) rotateY(-8deg) rotateZ(360deg)}}
+@keyframes orbita2{from{transform:rotateX(66deg) rotateY(28deg) rotateZ(360deg)}to{transform:rotateX(66deg) rotateY(28deg) rotateZ(0)}}
+.flota{position:absolute;left:50%;top:50%;width:230px;height:230px;margin:-115px;transform-style:preserve-3d;animation:flota 5s ease-in-out infinite}
+@keyframes flota{50%{translate:0 -16px}}
+.giro{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:giro 9s linear infinite}
+@keyframes giro{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+.giro i{position:absolute;inset:0;border-radius:50%;background:linear-gradient(90deg,#7a5410,#f2c14e,#7a5410)}
+.giro img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 0 0 4px #f2c14e}
+.dato{position:absolute;z-index:3;padding:10px 15px;border-radius:14px;background:rgba(7,18,18,.82);border:1px solid rgba(242,193,78,.34);box-shadow:0 12px 30px rgba(0,0,0,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:flota2 6s ease-in-out infinite;white-space:nowrap}
+.dato small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ts);font-weight:700}
+.dato b{font-family:Sora,sans-serif;font-size:18px;color:var(--g1);font-variant-numeric:tabular-nums}
+.d1{left:0;top:30px}.d2{right:0;top:84px;animation-delay:-1.5s}.d3{left:4px;bottom:74px;animation-delay:-3s}.d4{right:8px;bottom:26px;animation-delay:-4.5s}
+@keyframes flota2{50%{transform:translateY(-12px)}}
+.panel{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:center;padding-top:6px;padding-bottom:30px}
+#pub .precio .grande{color:var(--g1)}.precio svg path{stroke:var(--g2)}.precio svg path:first-child{stroke:none;fill:rgba(242,193,78,.16)}.precio svg circle{fill:var(--g1)}
+.precio svg path:nth-child(2){stroke-dasharray:1400;animation:traza 3s ease-out}
+@keyframes traza{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}
+.panel .tjs{animation:mece 7s ease-in-out infinite}
+@keyframes mece{0%,100%{transform:perspective(900px) rotateY(-9deg) rotateX(4deg)}50%{transform:perspective(900px) rotateY(9deg) rotateX(-3deg)}}
+.rev{opacity:0;translate:0 34px;transition:opacity .7s,translate .7s}.rev.ver{opacity:1;translate:0 0}
+@media(max-width:860px){.env.hero,.panel{grid-template-columns:1fr}.env.hero{padding-top:26px}.escena{height:390px}
+.flota{width:178px;height:178px;margin:-89px}.a1{width:280px;height:280px;margin:-140px}.a2{width:318px;height:318px;margin:-159px}.halo{width:270px;height:270px;margin:-135px}
+.dato{padding:7px 11px}.dato b{font-size:15px}.d1{top:8px}.d2{top:34px}.d3{bottom:26px}.d4{bottom:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
