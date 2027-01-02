@@ -3,7 +3,7 @@
 "use strict";
 const quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
 // 1. Cifras reales en las tarjetas flotantes
-[["pUsd","fPre"],["dDue","fDue"],["dOps","fOps"]].forEach(([de,a])=>{const o=document.getElementById(de),d=document.getElementById(a);if(!o||!d)return;
+[["pUsd","fPre"]].forEach(([de,a])=>{const o=document.getElementById(de),d=document.getElementById(a);if(!o||!d)return;
  const copia=()=>d.textContent=o.textContent;new MutationObserver(copia).observe(o,{childList:true,characterData:true,subtree:true});copia()});
 // 2. Aparecer al bajar
 if("IntersectionObserver" in window&&!quieto){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("ver");io.unobserve(e.target);setTimeout(()=>e.target.classList.remove("rev","ver"),900)}}),{threshold:.08});

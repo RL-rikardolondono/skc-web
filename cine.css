@@ -56,3 +56,4 @@ body.verde .hero h1 b,.hero h1 b{background:linear-gradient(100deg,var(--g3),var
 .flota{width:178px;height:178px;margin:-89px}.a1{width:280px;height:280px;margin:-140px}.a2{width:318px;height:318px;margin:-159px}.halo{width:270px;height:270px;margin:-135px}
 .dato{padding:7px 11px}.dato b{font-size:15px}.d1{top:8px}.d2{top:34px}.d3{bottom:26px}.d4{bottom:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+#pVar{display:none}
