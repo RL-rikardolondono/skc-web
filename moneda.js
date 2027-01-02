@@ -47,8 +47,8 @@ function pintarPublico(){const P=D.precio,pu=D.polUsd;
  $("#pUsd").textContent=pu?usd(P*pu):nfa(P)+" POL";$("#pPol").textContent=nfa(P)+" POL por SKC"+(pu?" · 1 POL = "+usd(pu):"");
  const s=D.serie;if(s.length>1){const c=(s[s.length-1].p/s[0].p-1)*100;$("#pVar").innerHTML=`<span class="chip ${c<0?"no":""}">${c>=0?"▲":"▼"} ${nf(Math.abs(c))} % desde el inicio</span>`}
  $("#graf").innerHTML=grafica(s,pu);
- $("#dTot").textContent=nfa(D.tot)+" SKC";$("#dMerc").textContent=nfa(D.circ)+" SKC";$("#dLiq").textContent=pu?usd(D.rPol*2*pu):nfa(D.rPol*2)+" POL";
- $("#dHora").textContent="Actualizado: "+D.hora.toLocaleString("es-CO")+" · bloque "+D.fin.toLocaleString("es-CO")}
+ 
+ }
 
 // ---------- Billetera ----------
 let CTA=null;
