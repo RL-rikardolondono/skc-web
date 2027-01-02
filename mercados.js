@@ -34,14 +34,14 @@ const css=`.mk{font-family:Inter,system-ui,sans-serif;position:relative}
 .mk.oscuro{--mkb:rgba(255,255,255,.14);--mkf:rgba(255,255,255,.06);--mks:#5af2b8;--mkm:#ff8f86}
 .mk.claro{--mkb:#e3e8ef;--mkf:#fff;--mks:#0a8f5a;--mkm:#d23c32}
 @media (prefers-reduced-motion:reduce){.mk .cinta div,.mk .pt,.mk svg .ln{animation:none;stroke-dashoffset:0}}`;
-const fmt=(x,u)=>{const d=x>=1?2:4;const t=Number(x).toLocaleString("es-CO",{minimumFractionDigits:d,maximumFractionDigits:d});return u==="COP"?"$ "+t:u==="USD"?"US$ "+t:t};
+const fmt=(x,u)=>{const d=x>=1?2:x>=0.01?4:8;const t=Number(x).toLocaleString("es-CO",{minimumFractionDigits:d,maximumFractionDigits:d});return u==="COP"?"$ "+t:u==="USD"?"US$ "+t:t};
 const corto=s=>s.replace(/^\^/,"").replace(/=X$|=F$|\.CL$/,"");
 function linea(s,up,vivo){if(!s||s.length<2)return"";const mn=Math.min(...s),mx=Math.max(...s),r=mx-mn||1,W=200,H=46;
  const pts=s.map((v,i)=>[(i/(s.length-1))*W,H-4-((v-mn)/r)*(H-8)]);const d=pts.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+","+p[1].toFixed(1)).join("");
- const col=up?"var(--mks)":"var(--mkm)",id="g"+Math.random().toString(36).slice(2,8),u=pts[pts.length-1];
+ const col=s[s.length-1]>=s[0]?"var(--mks)":"var(--mkm)",id="g"+Math.random().toString(36).slice(2,8),u=pts[pts.length-1];
  return`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".3"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><path d="${d}L${W},${H}L0,${H}Z" fill="url(#${id})"/><path class="${vivo?"":"ln"}" d="${d}" fill="none" stroke="${col}" stroke-width="1.8" vector-effect="non-scaling-stroke"/>${vivo?`<circle class="pt" cx="${u[0]}" cy="${u[1]}" r="3" fill="${col}"/><circle cx="${u[0]}" cy="${u[1]}" r="2.6" fill="${col}"/>`:""}</svg>`}
 function estado(o){if(!o.hora)return"";const min=(Date.now()-new Date(o.hora))/60000;return min<25?'<span class="chip abierto">Abierto</span>':'<span class="chip cerrado">Cerrado</span>'}
-function tarjeta(o,vivo){const up=o.cambio>=0;return`<div class="c" data-s="${o.simbolo}"><div class="n"><span>${o.nombre}</span>${vivo?'<span class="chip vivo"><i></i>En vivo</span>':estado(o)||`<b>${corto(o.simbolo)}</b>`}</div><div class="p">${fmt(o.precio,o.unidad)}<span class="v ${up?"s":"b"}">${up?"▲":"▼"} ${Math.abs(o.cambio).toFixed(2)}%</span></div><div class="gr">${linea(o.serie,up,vivo)}</div></div>`}
+function tarjeta(o,vivo){const up=o.cambio>=0;return`<div class="c" data-s="${o.simbolo}"><div class="n"><span>${o.nombre}</span>${vivo?'<span class="chip vivo"><i></i>En vivo</span>':estado(o)||`<b>${corto(o.simbolo)}</b>`}</div><div class="p">${fmt(o.precio,o.unidad)}<span class="v ${up?"s":"b"}">${up?"▲":"▼"} ${Math.abs(o.cambio).toFixed(2)}% <small>${o.unidad==="USD"&&PAR[o.simbolo]?"24 h":"día"}</small></span></div><div class="gr">${linea(o.serie,up,vivo)}</div></div>`}
 function cinta(todos){const it=todos.map(o=>{const up=o.cambio>=0;return`<span data-c="${o.simbolo}"><em>${o.nombre}</em>${fmt(o.precio,o.unidad)} <b class="${up?"s":"b"}">${up?"▲":"▼"}${Math.abs(o.cambio).toFixed(2)}%</b></span>`}).join("");return`<div class="cinta"><div>${it}${it}</div></div>`}
 
 window.mercadosSkyNet=function(el,op={}){if(!el)return;
@@ -52,12 +52,12 @@ window.mercadosSkyNet=function(el,op={}){if(!el)return;
  function pintarTodo(){const j=st.datos;if(!j)return;
   const cr=(j.cripto||[]).map(o=>{const v=st.vivo[o.simbolo];return v?{...o,serie:v.serie,precio:v.serie[v.serie.length-1],cambio:v.cambio??o.cambio}:o});
   const sec=(t,sub,a,vivo)=>a&&a.length?`<h3>${t}<small>${sub}</small></h3><div class="g">${a.map(o=>tarjeta(o,vivo&&!!st.vivo[o.simbolo])).join("")}</div>`:"";
-  el.innerHTML=`<div class="mk ${st.tema}">${cinta([...(j.colombia||[]),...(j.mundo||[]),...cr])}${sec("Criptomonedas","precio segundo a segundo · última hora",cr,true)}${sec("Colombia","dólar y bolsa",j.colombia)}${sec("Mercados del mundo","últimos 5 días",j.mundo)}<div class="pie">Fuentes: Binance (cripto en vivo), Yahoo Finance y CoinGecko. Las bolsas solo se mueven en horario de mercado, de lunes a viernes. Información de referencia, no es recomendación de inversión.</div></div>`}
+  el.innerHTML=`<div class="mk ${st.tema}">${cinta([...(j.colombia||[]),...(j.mundo||[]),...cr])}${sec("Criptomonedas","precio segundo a segundo · gráfico de la última hora",cr,true)}${sec("Colombia","dólar y bolsa",j.colombia)}${sec("Mercados del mundo","últimos 5 días",j.mundo)}<div class="pie">Fuentes: Binance (cripto en vivo), Yahoo Finance y CoinGecko. Las bolsas solo se mueven en horario de mercado, de lunes a viernes. Información de referencia, no es recomendación de inversión.</div></div>`}
  function tic(sim,precio,abre){const v=st.vivo[sim];if(!v)return;const m=Math.floor(Date.now()/60000);
   if(m>v.min){v.serie.push(precio);if(v.serie.length>90)v.serie.shift();v.min=m}else v.serie[v.serie.length-1]=precio;
   const prev=v.ultimo;v.ultimo=precio;v.cambio=abre?((precio-abre)/abre)*100:v.cambio;
   const c=el.querySelector(`.c[data-s="${sim}"]`);if(!c)return;const up=(v.cambio||0)>=0;
-  const p=c.querySelector(".p");p.innerHTML=`${fmt(precio,"USD")}<span class="v ${up?"s":"b"}">${up?"▲":"▼"} ${Math.abs(v.cambio||0).toFixed(2)}%</span>`;
+  const p=c.querySelector(".p");p.innerHTML=`${fmt(precio,"USD")}<span class="v ${up?"s":"b"}">${up?"▲":"▼"} ${Math.abs(v.cambio||0).toFixed(2)}% <small>24 h</small></span>`;
   c.querySelector(".gr").innerHTML=linea(v.serie,up,true);
   if(prev!=null&&prev!==precio){const k=precio>prev?"up":"dn";p.classList.remove("up","dn");c.classList.remove("up","dn");void p.offsetWidth;p.classList.add(k);c.classList.add(k);clearTimeout(c._t);c._t=setTimeout(()=>{p.classList.remove(k);c.classList.remove(k)},700)}
   el.querySelectorAll(`.cinta span[data-c="${sim}"]`).forEach(s=>{s.innerHTML=`<em>${s.querySelector("em").textContent}</em>${fmt(precio,"USD")} <b class="${up?"s":"b"}">${up?"▲":"▼"}${Math.abs(v.cambio||0).toFixed(2)}%</b>`})}
